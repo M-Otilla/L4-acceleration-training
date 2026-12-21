@@ -1,4 +1,5 @@
 import { readSessionToken } from './authRoutes.js';
+import { logger as defaultLogger } from '../logging/logger.js';
 
 const UNAUTHENTICATED_BODY = { error: { code: 'unauthenticated', message: 'Authentication required.' } };
 
@@ -6,7 +7,8 @@ const UNAUTHENTICATED_BODY = { error: { code: 'unauthenticated', message: 'Authe
 // On success, sets `req.auth = { userId, sessionId }`. Identity comes only from
 // the validated session; any user ID sent by the client is ignored (F1.R6).
 // Missing, unknown, revoked, or expired sessions get 401 and the chain stops.
-export function createRequireAuth({ sessionService, sessions }) {
+// Logs only the outcome; the session token and session ID are never logged (F1.AC8).
+export function createRequireAuth({ sessionService, sessions, logger = defaultLogger }) {
   return async function requireAuth(req, res, next) {
     let identity;
     try {
@@ -17,6 +19,7 @@ export function createRequireAuth({ sessionService, sessions }) {
     }
 
     if (!identity) {
+      logger.logEvent('auth.session', { outcome: 'unauthenticated', method: req.method, statusCode: 401 });
       res.status(401).json(UNAUTHENTICATED_BODY);
       return;
     }
