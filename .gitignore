@@ -19,3 +19,4 @@ docs/activities-outputs/session-logs/.hook-errors.log
 Thumbs.db
 
 node_modules/
+dist/
