@@ -17,3 +17,5 @@ docs/activities-outputs/session-logs/.hook-errors.log
 *.suo
 .DS_Store
 Thumbs.db
+
+node_modules/

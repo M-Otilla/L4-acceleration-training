@@ -1,0 +1,8 @@
+{
+  "tasks": {
+    "F1.T2": {
+      "agentRunsSinceClarification": 1,
+      "awaitingClarification": false
+    }
+  }
+}
