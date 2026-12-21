@@ -114,4 +114,20 @@ Oversized bodies return `413`, using the shape of the `bad_request` row above wi
 
 ## Protected trip endpoints
 
-Trip endpoints are defined in F2–F6 and are protected by F1.T3. Their contract is: unauthenticated or expired requests return `401 Unauthorized`; a trip that is unknown or not owned by the requester returns `404 Not Found`. Neither response returns or changes trip data.
+Trip endpoints are defined in F2–F6 and are mounted under `/api/trips`. The shared guards are applied in this order before any trip handler runs:
+
+1. **Authentication.** Every `/api/trips` request must carry a valid, unexpired `trip_session` cookie. A request with no cookie, an unknown or logged-out session, or a session past its 24-hour idle or seven-day absolute deadline returns `401 Unauthorized`:
+
+   ```json
+   { "error": { "code": "unauthenticated", "message": "Authentication required." } }
+   ```
+
+2. **Ownership.** Every trip-specific request (`/api/trips/{tripId}` and anything below it) is checked against the authenticated user. A trip that does not exist, or that belongs to another user, returns `404 Not Found`:
+
+   ```json
+   { "error": { "code": "not_found", "message": "Not found." } }
+   ```
+
+   The two cases return the same response, so the API does not reveal whether a trip ID exists. Neither response returns or changes trip data.
+
+The user identity is taken only from the validated session. Client-supplied user IDs in the path, query, or body are ignored. Trip creation associates the new trip with the authenticated user and does not accept an owner ID from the client.

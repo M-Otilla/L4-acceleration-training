@@ -19,11 +19,16 @@ function errorHandler(err, req, res, next) {
   res.status(500).json({ error: { code: 'internal_error', message: 'Something went wrong.' } });
 }
 
-export function createApp({ authService }) {
+// `tripRouter` is optional until trip routes exist. When given, it is mounted
+// under /api/trips and applies the session and ownership guards (F1.T3).
+export function createApp({ authService, tripRouter }) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
   app.use('/api/auth', createAuthRouter({ authService }));
+  if (tripRouter) {
+    app.use('/api/trips', tripRouter);
+  }
   app.use((req, res) => {
     res.status(404).json({ error: { code: 'not_found', message: 'Not found.' } });
   });
