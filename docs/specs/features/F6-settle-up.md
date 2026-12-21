@@ -1,6 +1,6 @@
 # F6 — Settle up
 
-_Status: Draft · Last updated: 2026-11-17 · Source: product.md — Overview, Goals, Roles, Assumptions, Key terms, MVP scope, Business Rules R4–R7, Worked examples; F1–F5 specs; CLAUDE.md and project-rules.md_
+_Status: Approved · Last updated: 2026-12-21 · Source: product.md — Overview, Goals, Roles, Assumptions, Key terms, MVP scope, Business Rules R4–R7, Worked examples; F1–F5 specs; CLAUDE.md and project-rules.md_
 
 ## Summary
 Show the payments that would settle an owned trip’s current balances, and let the owner mark a suggested payment as paid after making the money transfer outside the app. Each marked suggestion becomes a recorded payment that changes balances and causes suggestions to be recalculated. The owner can delete a recorded payment after confirmation; this changes the app’s records and balances but does not reverse money moved outside the app.
@@ -108,3 +108,4 @@ None.
 - 2026-11-17: User chose trip-addition order to resolve tied debtors/creditors, a single explicit “Mark as paid” action with no second dialog, confirmation before deleting a recorded payment, separate sections for outstanding suggestions and recorded payments, newest-first order for recorded payments, and a deletion warning that identifies payer, recipient, amount, and balance impact.
 - 2026-11-17: User explicitly approved this specification.
 - 2026-11-17: Reopened the approved spec to resolve its remaining payment-deletion confirmation-copy question; the spec returns to Draft because the confirmed wording changes its substance. The user was unavailable, so selected “Delete payment: {payer} paid {recipient} {amount}? Balances will change; this will not reverse the external transfer.” API paths, response/error shapes, physical MySQL amount bounds, and timestamp representation are implementation/data-model details; timestamps remain UTC and no product-level amount cap is introduced.
+- 2026-12-21: User explicitly approved this specification.

@@ -1,6 +1,6 @@
 # F5 — Balances implementation plan
 
-_Status: Draft · Last updated: 2026-11-17 · Source: `docs/specs/features/F5-balances.md`_
+_Status: Approved · Last updated: 2026-12-21 · Source: `docs/specs/features/F5-balances.md`_
 
 ## Goal
 Calculate and show every person's current balance and component breakdown for an owned trip, using integer cents and preserving the zero-sum invariant.
@@ -108,3 +108,4 @@ None.
 
 ## Decisions log
 - 2026-11-17: Use a read-only `GET /api/trips/:tripId/balances` endpoint and derive balances from current source records rather than adding persisted balance rows; this follows F5's derived-balance model and is documented in `docs/specs/api.md`.
+- 2026-12-21: User explicitly approved this implementation plan.

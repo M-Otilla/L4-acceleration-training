@@ -1,6 +1,6 @@
 # F4 — Expenses
 
-_Status: Draft · Last updated: 2026-11-17 · Source: product.md — Overview, Goals, Roles, Assumptions, Key terms, MVP scope, Business Rules R1–R3 and R7, Worked examples; F1–F3 specs; CLAUDE.md and project-rules.md_
+_Status: Approved · Last updated: 2026-12-21 · Source: product.md — Overview, Goals, Roles, Assumptions, Key terms, MVP scope, Business Rules R1–R3 and R7, Worked examples; F1–F3 specs; CLAUDE.md and project-rules.md_
 
 ## Summary
 An authenticated trip owner can add, list, and delete expenses in their trip. Each expense records a description, an amount in whole cents, one payer, and at least one participant; everyone on the trip is selected by default. Expenses are split equally, with leftover cents allocated in the order participants were added to the trip.
@@ -105,3 +105,4 @@ None.
 - 2026-11-17: User chose to trim and require a non-empty description without setting a product-level maximum; round additional fractional digits to the nearest cent with ties rounded up; set no product-level amount cap; require confirmation before deleting; list newest-added expenses first; use descriptive validation messages; identify the expense and warn that deletion cannot be undone; and disable submission with an explanation when no participants are selected.
 - 2026-11-17: User explicitly approved this specification.
 - 2026-11-17: Reopened the approved spec to resolve its remaining confirmation-copy question; the spec returns to Draft because the confirmed wording changes its substance. The user was unavailable, so selected “Delete ‘{description}’ ({amount})? This cannot be undone.” to identify the expense clearly and warn about the destructive action. API routes, error shapes, physical MySQL storage limits, and accepted decimal precision remain implementation/data-model details; no product-level description or amount maximum is introduced.
+- 2026-12-21: User explicitly approved this specification.

@@ -24,7 +24,7 @@ Feature: **$ARGUMENTS**
 ## 2. Select the next uncommitted task
 
 - Read the plan's task IDs and their dependency order.
-- Determine completed tasks from commits reachable from the current branch whose subjects begin with the exact ID pattern `F<N>.T<k>:`. A separate completed-task record may be used if the plan explicitly identifies one; do not infer completion from files merely existing or from code changes.
+- Determine completed tasks from commits reachable from the current branch whose subjects begin with the exact ID pattern `F<N>.T<k>:`. Run `git log --format=%s` and match subjects against `^F<N>\.T<k>: ` for each task ID. A separate completed-task record may be used if the plan explicitly identifies one; do not infer completion from files merely existing or from code changes.
 - Select the first plan task whose dependencies are complete and which has no completion record. Select only one task.
 - Check the working tree before delegating. If there are pre-existing uncommitted changes, do not overwrite, stage, or claim them as task work. Stop and report the paths so the user can decide how to proceed.
 - If all tasks are complete, report that there is no uncommitted task and stop.
@@ -51,7 +51,7 @@ Do not pass the full plan or unrelated acceptance criteria. The agent may read t
 
 ## 5. Rerun verification and report
 
-- After the agent finishes, independently rerun the selected task's named tests using the test command and working directory specified by `CLAUDE.md`, the plan, and the app's package manifest. Do not substitute a broader or unrelated test command when a focused one exists.
+- After the agent finishes, independently rerun the selected task's named tests using the test command and working directory specified by `CLAUDE.md`, the plan, and the app's package manifest. Run from the app directory with a file filter, for example `npm test -- <test file>` from `app/api/` or `app/web/`. Do not substitute a broader or unrelated test command when a focused one exists.
 - If the task requires a code-review check that cannot be established by tests, perform and report that check separately.
 - Report the exact commands, test results, acceptance criteria covered, changed files, remaining work, and files needing human review. Clearly distinguish the developer agent's test report from the independent rerun.
 - If verification fails or the agent reports Partial/Blocked, do not commit. Follow the run-limit rule; on the second unsuccessful run, stop and ask the user for clarification.
@@ -60,6 +60,6 @@ Do not pass the full plan or unrelated acceptance criteria. The agent may read t
 
 - Once verification passes, show the report and ask the user whether to commit this task. Do not stage or commit in the meantime.
 - Only an explicit user reply of **"yes"** authorizes the commit. If the user does not say yes, stop without committing.
-- After approval, use the `/commit` workflow to commit only this task's reviewed changes, with a subject exactly in the form `F<N>.T<k>: <concise description>`. Do not include unrelated or pre-existing changes, the workflow state file, or other tasks.
+- After approval, use the `/commit` workflow to commit only this task's reviewed changes, with a subject exactly in the form `F<N>.T<k>: <concise description>`. End the commit message with the trailer `Co-Authored-By: Claude Haiku 5.5 <noreply@anthropic.com>`. Do not include unrelated or pre-existing changes, the workflow state file, or other tasks.
 - Verify that the resulting commit subject has the required task-ID prefix. Do not push.
 - Once committed, the task is complete for task selection. Keep the spec and plan unchanged.

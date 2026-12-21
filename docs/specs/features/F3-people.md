@@ -1,6 +1,6 @@
 # F3 — People
 
-_Status: Draft · Last updated: 2026-11-17 · Source: product.md — Goals, Roles, Key terms, MVP scope, Assumptions, Business Rules R3 and R7; F1 and F2 specs_
+_Status: Approved · Last updated: 2026-12-21 · Source: product.md — Goals, Roles, Key terms, MVP scope, Assumptions, Business Rules R3 and R7; F1 and F2 specs_
 
 ## Summary
 An authenticated trip owner can add and remove named people on their trip. People are trip-local names, not accounts, and each name is unique within its trip after trimming and case-insensitive comparison. The app preserves the order people were added because Business Rule R3 uses that order to allocate leftover cents, and it prevents removal while a person is referenced by any expense or payment.
@@ -100,3 +100,4 @@ None.
 - 2026-11-16: User chose to trim person names and require them to be non-empty, without setting a product-level maximum; compare names case-insensitively after trimming; require confirmation to remove an unused person; disable removal and explain when a person is referenced; and use concise descriptive messages for blank names, duplicates, and blocked removal.
 - 2026-11-16: User explicitly approved this specification.
 - 2026-11-17: Reopened the approved spec to resolve its remaining confirmation-copy question; the spec returns to Draft because the confirmed wording changes its substance. The user was unavailable, so selected the concise prompt “Remove ‘{person name}’ from this trip?” because it identifies the action and target without asserting that the person cannot be added again. API shapes, physical storage capacity, name normalization representation, and addition-order representation remain stack/data-model implementation details; no product-level name maximum is introduced.
+- 2026-12-21: User explicitly approved this specification.
