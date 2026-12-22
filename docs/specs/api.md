@@ -131,3 +131,75 @@ Trip endpoints are defined in F2–F6 and are mounted under `/api/trips`. The sh
    The two cases return the same response, so the API does not reveal whether a trip ID exists. Neither response returns or changes trip data.
 
 The user identity is taken only from the validated session. Client-supplied user IDs in the path, query, or body are ignored. Trip creation associates the new trip with the authenticated user and does not accept an owner ID from the client.
+
+### POST /api/trips
+
+Creates one trip owned by the authenticated user (F2.R1, F2.R2, F2.R3). Requires authentication (`401` otherwise, see above).
+
+Request:
+
+```json
+{ "name": "  Lisbon 2027  " }
+```
+
+- `name`: trimmed. 1 to 100 characters after trimming. Counted in characters.
+
+Success: `201 Created`. Returns the new trip's ID. The owner is never taken from the request.
+
+```json
+{ "id": 12 }
+```
+
+Validation failure: `400 Bad Request`. No trip is created. `fields` holds the field message.
+
+```json
+{
+  "error": {
+    "code": "validation_failed",
+    "fields": { "name": "Enter a trip name" }
+  }
+}
+```
+
+| Field | Condition | Message |
+|---|---|---|
+| `name` | Missing or blank after trimming | `Enter a trip name` |
+| `name` | Over 100 characters after trimming | `Trip names must be 100 characters or fewer` |
+
+Duplicate name: `409 Conflict`. Returned when the trimmed, case-insensitive name already exists for an owner with the same surname (F2.R8). No trip is created.
+
+```json
+{ "error": { "code": "trip_name_taken", "message": "User already exists" } }
+```
+
+### GET /api/trips
+
+Lists only the authenticated user's trips, oldest first (F2.R4). Requires authentication (`401` otherwise). An empty list is a valid response.
+
+Success: `200 OK`.
+
+```json
+{
+  "trips": [
+    { "id": 12, "name": "Lisbon 2027", "createdAt": "2026-12-22T09:00:00.000Z" }
+  ]
+}
+```
+
+`createdAt` is a UTC timestamp.
+
+### DELETE /api/trips/{tripId}
+
+Deletes an owned trip and all data contained in it, in one transaction (F2.R6). The client must confirm before calling this endpoint (F2.R5). Requires authentication (`401` otherwise). Ownership is checked before the handler runs: a trip that does not exist or belongs to another user returns `404` and nothing is deleted (F2.R7).
+
+Success: `204 No Content`. No body.
+
+Not owned or not found: `404 Not Found`, using the shared not-found shape above.
+
+## Trip endpoint status summary
+
+| Endpoint | Success | Client errors |
+|---|---|---|
+| `POST /api/trips` | `201` with `{ id }` | `400` `validation_failed` (name); `409` `trip_name_taken`; `401` unauthenticated |
+| `GET /api/trips` | `200` with `{ trips }` | `401` unauthenticated |
+| `DELETE /api/trips/{tripId}` | `204` | `401` unauthenticated; `404` not found (missing or not owned) |
